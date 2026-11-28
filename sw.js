@@ -1,4 +1,4 @@
-const C = "machimon-v31";
+const C = "machimon-v32";
 const ASSETS = [
   "./",
   "./index.html",
