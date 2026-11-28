@@ -587,6 +587,15 @@ const mon=(o)=>M.normMon(Object.assign({i:"t1",k:"k001",lv:1,xp:0,tl:[5,5,5,5,5]
   ok(taps===2&&UI.route.screen==="k2"&&UI.v2.quiz&&UI.v2.quiz.qid!=null&&UI.screens.k2().indexOf("MM.ui.k2Ans")>0,"2タップめで最初の問題が出る(初回起動から2タップ)");
   { const s=UI.v2.quiz, q=win.qById(s.qid), p0=M.power(k); s.t0=Date.now()-5000; const right=(typeof q.a==="boolean")?q.a:!!q.answer; UI.k2Ans(right);
     ok(k.lv===2&&M.power(k)>p0,"最初の正解で Lv2・つよさ の数字が増える("+p0+" → "+M.power(k)+")"); UI.v2.quiz=null; }
+  { /* 正解しても解説は自動で消えない(押すまで次へ進まない) */
+    const timers=[], st0=win.setTimeout; win.setTimeout=(f)=>{ timers.push(f); return 0; };
+    UI.k2Go("new"); const s=UI.v2.quiz;
+    if(s&&UI.route.screen==="k2"){ const q=win.qById(s.qid); s.t0=Date.now()-5000;
+      if(q.sentaku){ for(let i=0;i<q.blanks.length;i++)UI.k2Ans(q.blanks[i].ok); } else UI.k2Ans((typeof q.a==="boolean")?q.a:(q.choices&&q.choices.length&&q.format!=="true_false"?q.answer:!!q.answer));
+      const qid=s.qid; timers.forEach(f=>{ try{ f(); }catch(e){} });
+      ok(UI.v2.quiz&&UI.v2.quiz.fb&&UI.v2.quiz.qid===qid&&UI.route.screen==="k2"&&UI.screens.k2().indexOf("MM.ui.k2Next")>0,"答えたあとの解説は「つぎの問題」を押すまで消えない");
+    } else ok(false,"けいこ(復習)を始められる");
+    win.setTimeout=st0; UI.v2.quiz=null; }
   ok(M.starter(UI.ctx(),2)===k&&g.mons.length===1,"最初の1体は えらび直せない");
   UI.open(); ok(UI.route.screen==="h2","2回目からはホームへ");
   /* ---------- ホーム ---------- */

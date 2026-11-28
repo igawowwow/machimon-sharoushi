@@ -82,7 +82,7 @@
       +UI.qz.explainHtml(q,v,s.sen)+'<button class="mm-cta" onclick="MM.ui.k2Next()">'+(s.over?'けいこ おわり ▶':'つぎの問題 ▶')+'</button>';
     if(extra)sfx("big");
     UI.render();
-    if(ok&&!extra&&!s.over&&!MM.exam.isExam(q)){ clearTimeout(UI._gt); UI._gt=setTimeout(function(){ if(UI.v2.quiz&&UI.v2.quiz.fb&&UI.route.screen==="k2")UI.k2Next(); },1300); }
+    /* 正解でも自動で次へ進めない(解説を読み終えてから「つぎの問題」を押す。要望: 解答がすぐ消えて確認できない) */
   };
   UI.k2Next=function(){
     clearTimeout(UI._gt); var s=UI.v2.quiz; if(!s)return UI.go("h2");
